@@ -1,4 +1,6 @@
 from pathlib import Path
+from src.app.generation.llm_client import GroqEngine
+from src.app.generation.pipeline import generate_answer
 from src.app.vector.embeddings import EmbeddingEngine
 from src.app.vector.pipeline import build_vector_index
 from src.app.retrieval.pipeline import retrieve_hybrid
@@ -83,28 +85,37 @@ def main():
         print(f"Indexed chunks: {vector_summary['indexed']}")
         print(f"Stored repository points: {vector_summary['stored']}")
 
-        print("\nATLAS hybrid search (type exit to quit)")
-        while True:
-            try:
-                query = input("\nAsk ATLAS: ").strip()
-            except (EOFError, KeyboardInterrupt):
-                break
-            if query.lower() == "exit":
-                break
-            if not query:
-                continue
-            result = retrieve_hybrid(repo_url, query, engine=engine)
-            if not result.entities:
-                print("No matching code found.")
-            for entity in result.entities:
-                origin = "semantic seed" if entity.semantic_score is not None else f"graph depth {entity.depth}"
-                print(f"\n{entity.qualified_name} | {origin} | rank {entity.rank_score:.4f}")
-                print(f"{entity.file_path}:{entity.start_line}-{entity.end_line}")
-                print(entity.source_code)
-            print("\nRelationships:")
-            for edge in result.relationships:
-                print(f"{edge.source_id} --{edge.relationship}--> {edge.target_id} [{edge.status}]")
-
+        llm = GroqEngine()
+        print("\nATLAS V1 ready (type exit to quit)")
+        try:
+            while True:
+                try:
+                    query = input("\nAsk ATLAS: ").strip()
+                except (EOFError, KeyboardInterrupt):
+                    break
+                if query.lower() == "exit":
+                    break
+                if not query:
+                    continue
+                try:
+                    result = retrieve_hybrid(repo_url, query, engine=engine)
+                    response = generate_answer(result, llm)
+                    print(f"\nATLAS: {response.answer}")
+                    if response.citations:
+                        print("\nSources:")
+                        for citation in response.citations:
+                            print(f"[{citation.source_id}] {citation.file_path}:{citation.start_line}-{citation.end_line} ({citation.qualified_name})")
+                    if response.insufficient_context:
+                        print("\nNote: retrieved context is insufficient for a complete answer.")
+                except ValueError as exc:
+                    # Validation errors are reported without dumping untrusted model output.
+                    cause = exc.__cause__
+                    detail = str(cause) if isinstance(cause, ValueError) and type(cause) is ValueError else str(exc)
+                    print(f"Question failed: {detail}")
+                except Exception as exc:
+                    print(f"Question failed: {type(exc).__name__}. Check configuration or connectivity.")
+        finally:
+            llm.close()
 
     except Exception as e:
         print(f"ATLAS pipeline failed: {e}")
