@@ -23,3 +23,11 @@ def initialize_constraints(driver: Driver):
         )
 
         print(f"Constraint initialized: {label.value}")
+
+    for label in (NodeLabel.FUNCTION, NodeLabel.CLASS):
+        for prop in ("name", "qualified_name"):
+            driver.execute_query(
+                f"CREATE INDEX {label.value.lower()}_repo_{prop} IF NOT EXISTS "
+                f"FOR (n:{label.value}) ON (n.repository_id, n.{prop})",
+                database_=database,
+            )

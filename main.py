@@ -1,4 +1,6 @@
 from pathlib import Path
+from src.app.graph.connection import get_driver
+from src.app.retrieval.dependency import analyze_symbol
 from src.app.generation.llm_client import GroqEngine
 from src.app.generation.pipeline import generate_answer
 from src.app.vector.embeddings import EmbeddingEngine
@@ -86,7 +88,7 @@ def main():
         print(f"Stored repository points: {vector_summary['stored']}")
 
         llm = GroqEngine()
-        print("\nATLAS V1 ready (type exit to quit)")
+        print("\nATLAS ready (exit to quit; /deps SYMBOL or /impact SYMBOL)")
         try:
             while True:
                 try:
@@ -98,6 +100,16 @@ def main():
                 if not query:
                     continue
                 try:
+                    command, _, symbol = query.partition(" ")
+                    if command in ("/deps", "/impact"):
+                        if not symbol.strip():
+                            print("Usage: /deps SYMBOL or /impact SYMBOL")
+                            continue
+                        with get_driver() as driver:
+                            for line in analyze_symbol(driver, repo_url, symbol.strip(),
+                                                       "in" if command == "/impact" else "out"):
+                                print(line)
+                        continue
                     result = retrieve_hybrid(repo_url, query, engine=engine)
                     response = generate_answer(result, llm)
                     print(f"\nATLAS: {response.answer}")

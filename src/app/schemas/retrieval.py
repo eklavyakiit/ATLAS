@@ -28,3 +28,4 @@ class HybridResult(BaseModel):
     query: str
     entities: list[ContextEntity]
     relationships: list[GraphEdge]
+    traversal_direction: str = 'both'
