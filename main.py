@@ -1,5 +1,6 @@
 from pathlib import Path
 from src.app.ingestion.pipeline import ingest_repository
+from src.app.parsing.pipeline import parse_repository
 
 
 def main():
@@ -33,8 +34,21 @@ def main():
         print(f"Total source files: {len(source_files)}")
         print(f"Total lines of code: {total_lines}")
 
+        parsed_files = parse_repository(source_files)
+        successful = [file for file in parsed_files if file.error is None]
+
+        print("\nParsing Summary")
+        print(f"Successfully parsed: {len(successful)}/{len(parsed_files)}")
+        for field in ("functions", "classes", "imports", "calls"):
+            print(f"Total {field}: {sum(len(getattr(file, field)) for file in successful)}")
+
+        for file in parsed_files:
+            if file.error:
+                print(f"Skipped {file.file_path}: {file.error}")
+
     except Exception as e:
-        print(f"Ingestion failed: {e}")
+        print(f"ATLAS pipeline failed: {e}")
+        raise
 
 
 if __name__ == "__main__":
