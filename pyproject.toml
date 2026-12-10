@@ -1,7 +1,7 @@
 [project]
 name = "atlas"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hybrid GraphRAG codebase intelligence and dependency analysis engine"
 readme = "README.md"
 authors = [
     { name = "Eklavya Kumar", email = "eklavyakiit@gmail.com" }
