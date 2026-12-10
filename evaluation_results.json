@@ -1,0 +1,588 @@
+{
+  "k": 10,
+  "repository": "https://github.com/eklavyakiit/mini_commerce.git",
+  "cases": [
+    {
+      "id": "payment_duplicate",
+      "question": "How does the system prevent duplicate payments?",
+      "expected": [
+        "services/payment_service.py:PaymentService.process_payment"
+      ],
+      "vector": {
+        "retrieval_ms": 199.32,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "utils/validators.py:validate_payment",
+          "services/payment_service.py:PaymentService.__init__",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/order_service.py:OrderService",
+          "services/order_service.py:OrderService.place_order",
+          "services/user_service.py:UserService",
+          "services/user_service.py:UserService.register_user",
+          "main.py:main"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 3630.87,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "utils/validators.py:validate_payment",
+          "services/payment_service.py:PaymentService.__init__",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/order_service.py:OrderService",
+          "main.py:main",
+          "services/order_service.py:OrderService.place_order",
+          "models/order.py:Order",
+          "services/cart_service.py:CartService.clear_cart"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "payment_validation",
+      "question": "What does PaymentService.process_payment() depend on?",
+      "expected": [
+        "services/payment_service.py:PaymentService.process_payment",
+        "utils/validators.py:validate_payment"
+      ],
+      "vector": {
+        "retrieval_ms": 319.73,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.__init__",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "utils/validators.py:validate_payment",
+          "services/order_service.py:OrderService.__init__",
+          "services/order_service.py:OrderService",
+          "services/order_service.py:OrderService.place_order",
+          "services/order_service.py:OrderService.get_order",
+          "services/notification_service.py:EmailNotification.send_confirmation"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 943.23,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "utils/validators.py:validate_payment"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "payment_impact",
+      "question": "What could break if I modify PaymentService.process_payment()?",
+      "expected": [
+        "services/payment_service.py:PaymentService.process_payment",
+        "services/order_service.py:OrderService.place_order",
+        "main.py:main"
+      ],
+      "vector": {
+        "retrieval_ms": 336.32,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.__init__",
+          "utils/validators.py:validate_payment",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/order_service.py:OrderService",
+          "services/order_service.py:OrderService.place_order",
+          "services/order_service.py:OrderService.__init__",
+          "main.py:main",
+          "services/notification_service.py:EmailNotification"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.3,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 1388.7,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/order_service.py:OrderService.place_order",
+          "main.py:main"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.3,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "decline",
+      "question": "What happens when an order payment is declined?",
+      "expected": [
+        "services/payment_service.py:PaymentService.process_payment",
+        "services/order_service.py:OrderService.place_order"
+      ],
+      "vector": {
+        "retrieval_ms": 222.25,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "utils/validators.py:validate_payment",
+          "services/order_service.py:OrderService.place_order",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/order_service.py:OrderService",
+          "services/order_service.py:OrderService.get_order",
+          "services/order_service.py:OrderService.__init__",
+          "models/order.py:Order",
+          "services/notification_service.py:EmailNotification.send_confirmation"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 4177.87,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "utils/validators.py:validate_payment",
+          "services/order_service.py:OrderService.place_order",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "models/order.py:Order",
+          "services/order_service.py:OrderService",
+          "main.py:main",
+          "services/cart_service.py:CartService.clear_cart",
+          "services/cart_service.py:CartService.get_cart"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "total",
+      "question": "How is the total price of a shopping cart calculated?",
+      "expected": [
+        "services/cart_service.py:CartService.get_total",
+        "utils/helpers.py:calculate_total"
+      ],
+      "vector": {
+        "retrieval_ms": 296.91,
+        "retrieved": [
+          "utils/helpers.py:calculate_total",
+          "services/cart_service.py:CartService.get_total",
+          "main.py:main",
+          "services/cart_service.py:CartService.get_cart",
+          "services/cart_service.py:CartService",
+          "services/cart_service.py:CartService.remove_item",
+          "services/order_service.py:OrderService.place_order",
+          "services/cart_service.py:CartService.clear_cart",
+          "services/cart_service.py:CartService.add_item",
+          "services/cart_service.py:CartService.__init__"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 5032.28,
+        "retrieved": [
+          "utils/helpers.py:calculate_total",
+          "services/cart_service.py:CartService.get_total",
+          "main.py:main",
+          "services/cart_service.py:CartService.get_cart",
+          "services/cart_service.py:CartService",
+          "services/order_service.py:OrderService.place_order",
+          "services/inventory_service.py:InventoryService",
+          "services/order_service.py:OrderService",
+          "services/cart_service.py:CartService.__init__",
+          "services/cart_service.py:CartService.add_item"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "question": "How does reducing inventory prevent negative stock?",
+      "expected": [
+        "services/inventory_service.py:InventoryService.reduce_stock",
+        "services/inventory_service.py:InventoryService.check_stock",
+        "utils/validators.py:validate_quantity"
+      ],
+      "vector": {
+        "retrieval_ms": 252.46,
+        "retrieved": [
+          "services/inventory_service.py:InventoryService.reduce_stock",
+          "services/inventory_service.py:InventoryService",
+          "services/inventory_service.py:InventoryService.add_product",
+          "services/inventory_service.py:InventoryService.check_stock",
+          "services/cart_service.py:CartService",
+          "services/inventory_service.py:InventoryService.restock",
+          "services/cart_service.py:CartService.add_item",
+          "services/order_service.py:OrderService.place_order",
+          "main.py:main",
+          "services/order_service.py:OrderService"
+        ],
+        "metrics": {
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 5212.08,
+        "retrieved": [
+          "services/inventory_service.py:InventoryService.reduce_stock",
+          "services/inventory_service.py:InventoryService",
+          "services/inventory_service.py:InventoryService.add_product",
+          "services/inventory_service.py:InventoryService.check_stock",
+          "services/cart_service.py:CartService",
+          "main.py:main",
+          "services/cart_service.py:CartService.add_item",
+          "services/cart_service.py:CartService.clear_cart",
+          "services/cart_service.py:CartService.get_cart",
+          "services/cart_service.py:CartService.get_total"
+        ],
+        "metrics": {
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "cart",
+      "question": "How does adding a product to a cart check inventory?",
+      "expected": [
+        "services/cart_service.py:CartService.add_item",
+        "services/inventory_service.py:InventoryService.check_stock"
+      ],
+      "vector": {
+        "retrieval_ms": 223.33,
+        "retrieved": [
+          "services/cart_service.py:CartService.add_item",
+          "services/cart_service.py:CartService",
+          "services/inventory_service.py:InventoryService",
+          "main.py:main",
+          "services/order_service.py:OrderService",
+          "services/cart_service.py:CartService.get_total",
+          "services/order_service.py:OrderService.place_order",
+          "services/inventory_service.py:InventoryService.check_stock",
+          "services/inventory_service.py:InventoryService.add_product",
+          "services/inventory_service.py:InventoryService.restock"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 7240.29,
+        "retrieved": [
+          "services/cart_service.py:CartService.add_item",
+          "services/cart_service.py:CartService",
+          "services/inventory_service.py:InventoryService",
+          "main.py:main",
+          "services/order_service.py:OrderService",
+          "services/notification_service.py:EmailNotification",
+          "services/payment_service.py:PaymentService",
+          "services/user_service.py:UserService",
+          "services/cart_service.py:CartService.__init__",
+          "services/cart_service.py:CartService.clear_cart"
+        ],
+        "metrics": {
+          "recall": 0.5,
+          "precision": 0.1,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "confirmation",
+      "question": "How is an order confirmation message produced and sent?",
+      "expected": [
+        "services/notification_service.py:EmailNotification.send_confirmation",
+        "services/notification_service.py:EmailNotification.send",
+        "utils/helpers.py:format_money"
+      ],
+      "vector": {
+        "retrieval_ms": 611.04,
+        "retrieved": [
+          "services/notification_service.py:EmailNotification.send_confirmation",
+          "services/notification_service.py:EmailNotification",
+          "services/notification_service.py:Notification.send",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/notification_service.py:EmailNotification.send",
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/notification_service.py:Notification",
+          "services/payment_service.py:PaymentService",
+          "main.py:main",
+          "services/order_service.py:OrderService"
+        ],
+        "metrics": {
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 3816.36,
+        "retrieved": [
+          "services/notification_service.py:EmailNotification.send_confirmation",
+          "services/notification_service.py:EmailNotification",
+          "services/notification_service.py:Notification.send",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/notification_service.py:EmailNotification.send",
+          "services/notification_service.py:Notification",
+          "services/order_service.py:OrderService",
+          "main.py:main",
+          "services/notification_service.py:EmailNotification.__init__",
+          "services/order_service.py:OrderService.place_order"
+        ],
+        "metrics": {
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "register",
+      "question": "How does user registration validate emails and reject duplicates?",
+      "expected": [
+        "services/user_service.py:UserService.register_user",
+        "utils/validators.py:validate_email"
+      ],
+      "vector": {
+        "retrieval_ms": 330.23,
+        "retrieved": [
+          "services/user_service.py:UserService.register_user",
+          "services/user_service.py:UserService.update_email",
+          "services/user_service.py:UserService",
+          "utils/validators.py:validate_email",
+          "services/notification_service.py:EmailNotification.send",
+          "services/notification_service.py:EmailNotification",
+          "models/user.py:User",
+          "services/notification_service.py:EmailNotification.__init__",
+          "services/notification_service.py:Notification.send",
+          "services/notification_service.py:Notification"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 4109.32,
+        "retrieved": [
+          "services/user_service.py:UserService.register_user",
+          "services/user_service.py:UserService.update_email",
+          "services/user_service.py:UserService",
+          "utils/validators.py:validate_email",
+          "services/notification_service.py:EmailNotification.send",
+          "models/user.py:User",
+          "services/notification_service.py:EmailNotification",
+          "services/order_service.py:OrderService",
+          "main.py:main",
+          "services/user_service.py:UserService.__init__"
+        ],
+        "metrics": {
+          "recall": 1.0,
+          "precision": 0.2,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "checkout",
+      "question": "Trace order placement from stock checking through payment and fulfillment.",
+      "expected": [
+        "services/order_service.py:OrderService.place_order",
+        "services/inventory_service.py:InventoryService.check_stock",
+        "services/cart_service.py:CartService.get_total",
+        "services/payment_service.py:PaymentService.process_payment",
+        "services/inventory_service.py:InventoryService.reduce_stock",
+        "services/cart_service.py:CartService.clear_cart",
+        "services/notification_service.py:EmailNotification.send_confirmation"
+      ],
+      "vector": {
+        "retrieval_ms": 207.1,
+        "retrieved": [
+          "main.py:main",
+          "services/order_service.py:OrderService",
+          "services/order_service.py:OrderService.place_order",
+          "services/inventory_service.py:InventoryService.check_stock",
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/inventory_service.py:InventoryService.restock",
+          "services/order_service.py:OrderService.__init__",
+          "services/inventory_service.py:InventoryService.reduce_stock"
+        ],
+        "metrics": {
+          "recall": 0.5714285714285714,
+          "precision": 0.4,
+          "mrr": 0.3333333333333333
+        }
+      },
+      "hybrid": {
+        "retrieval_ms": 6201.02,
+        "retrieved": [
+          "main.py:main",
+          "services/order_service.py:OrderService",
+          "services/order_service.py:OrderService.place_order",
+          "services/inventory_service.py:InventoryService.check_stock",
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/cart_service.py:CartService",
+          "services/inventory_service.py:InventoryService",
+          "services/notification_service.py:EmailNotification",
+          "services/payment_service.py:PaymentService",
+          "services/user_service.py:UserService"
+        ],
+        "metrics": {
+          "recall": 0.42857142857142855,
+          "precision": 0.3,
+          "mrr": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "id": "stripe",
+      "question": "What Stripe API endpoint does the payment gateway call?",
+      "expected": [],
+      "vector": {
+        "retrieval_ms": 711.17,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/payment_service.py:PaymentService.__init__",
+          "services/order_service.py:OrderService.__init__",
+          "utils/validators.py:validate_payment",
+          "services/order_service.py:OrderService.get_order",
+          "services/order_service.py:OrderService",
+          "services/cart_service.py:CartService.get_cart",
+          "services/cart_service.py:CartService.get_total"
+        ],
+        "metrics": null
+      },
+      "hybrid": {
+        "retrieval_ms": 1852.17,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/payment_service.py:PaymentService.__init__",
+          "services/order_service.py:OrderService.__init__",
+          "utils/validators.py:validate_payment"
+        ],
+        "metrics": null
+      }
+    },
+    {
+      "id": "postgres",
+      "question": "Which PostgreSQL table stores payment receipts?",
+      "expected": [],
+      "vector": {
+        "retrieval_ms": 207.58,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService.__init__",
+          "main.py:main",
+          "services/order_service.py:OrderService.place_order",
+          "services/order_service.py:OrderService",
+          "utils/validators.py:validate_payment",
+          "services/cart_service.py:CartService.get_total",
+          "services/order_service.py:OrderService.__init__"
+        ],
+        "metrics": null
+      },
+      "hybrid": {
+        "retrieval_ms": 3879.81,
+        "retrieved": [
+          "services/payment_service.py:PaymentService.get_receipt",
+          "services/payment_service.py:PaymentService",
+          "services/payment_service.py:PaymentService.process_payment",
+          "services/payment_service.py:PaymentService.__init__",
+          "main.py:main",
+          "services/order_service.py:OrderService",
+          "services/cart_service.py:CartService",
+          "services/inventory_service.py:InventoryService",
+          "services/notification_service.py:EmailNotification",
+          "services/user_service.py:UserService"
+        ],
+        "metrics": null
+      }
+    }
+  ],
+  "summary": {
+    "vector": {
+      "retrieval_scored": 10,
+      "errors": 0,
+      "recall": 0.8905,
+      "precision": 0.22,
+      "mrr": 0.9333,
+      "retrieval_ms": 326.4533,
+      "retrieval_ms_count": 12,
+      "generation_ms": null,
+      "generation_ms_count": 0,
+      "citation_valid": null,
+      "citation_valid_count": 0,
+      "abstention_flag": null,
+      "abstention_flag_count": 0,
+      "correctness": null,
+      "correctness_count": 0,
+      "faithfulness": null,
+      "faithfulness_count": 0
+    },
+    "hybrid": {
+      "retrieval_scored": 10,
+      "errors": 0,
+      "recall": 0.8262,
+      "precision": 0.2,
+      "mrr": 0.9333,
+      "retrieval_ms": 3957.0,
+      "retrieval_ms_count": 12,
+      "generation_ms": null,
+      "generation_ms_count": 0,
+      "citation_valid": null,
+      "citation_valid_count": 0,
+      "abstention_flag": null,
+      "abstention_flag_count": 0,
+      "correctness": null,
+      "correctness_count": 0,
+      "faithfulness": null,
+      "faithfulness_count": 0
+    }
+  }
+}
