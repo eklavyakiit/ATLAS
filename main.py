@@ -1,4 +1,6 @@
 from pathlib import Path
+from collections import Counter
+from src.app.resolution.pipeline import resolve_repository
 from src.app.ingestion.pipeline import ingest_repository
 from src.app.parsing.pipeline import parse_repository
 
@@ -45,6 +47,17 @@ def main():
         for file in parsed_files:
             if file.error:
                 print(f"Skipped {file.file_path}: {file.error}")
+
+        resolution = resolve_repository(source_files, parsed_files)
+        print("\nDependency Resolution Summary")
+        for kind, count in sorted(Counter(r.relationship_type for r in resolution.relationships).items()):
+            print(f"{kind}: {count}")
+        for relationship in resolution.relationships:
+            if relationship.relationship_type in ("IMPORTS", "CALLS", "INSTANTIATES", "USES", "INHERITS"):
+                print(f"{relationship.source_id} --{relationship.relationship_type}--> {relationship.target_id} [{relationship.status}]")
+        print("\nReference diagnostics:")
+        for status, count in sorted(Counter(d.status for d in resolution.diagnostics).items()):
+            print(f"{status}: {count}")
 
     except Exception as e:
         print(f"ATLAS pipeline failed: {e}")
