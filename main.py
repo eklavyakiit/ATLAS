@@ -1,5 +1,6 @@
 from pathlib import Path
 from collections import Counter
+from src.app.graph.pipeline import build_graph
 from src.app.resolution.pipeline import resolve_repository
 from src.app.ingestion.pipeline import ingest_repository
 from src.app.parsing.pipeline import parse_repository
@@ -58,6 +59,19 @@ def main():
         print("\nReference diagnostics:")
         for status, count in sorted(Counter(d.status for d in resolution.diagnostics).items()):
             print(f"{status}: {count}")
+
+        print("\nKnowledge Graph Construction")
+        summary = build_graph(repo_url, source_files, parsed_files, resolution)
+
+        print("\nStored Nodes:")
+        for row in summary["nodes"]:
+            print(f"{', '.join(row['labels'])}: {row['total']}")
+
+        print("\nStored Relationships:")
+        for row in summary["relationships"]:
+            print(f"{row['relationship']}: {row['total']}")
+
+        print("\nATLAS graph pipeline completed!")
 
     except Exception as e:
         print(f"ATLAS pipeline failed: {e}")
