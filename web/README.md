@@ -21,17 +21,6 @@ ATLAS reuses the graph and index for an unchanged Git commit. Submit a link agai
 
 Press **Ctrl+C** to stop the server. To reopen ATLAS, repeat the last command. The generated frontend is served by FastAPI at the same origin as the API. The OpenAPI explorer is at `/docs`.
 
-## Docker
-
-With Docker and Compose installed and the same `.env` in place:
-
-```powershell
-docker compose up --build -d
-docker compose logs -f atlas
-```
-
-Compose publishes the service on localhost, using the configured Neo4j and Qdrant instances and Groq account. It persists repository snapshots and the embedding-model cache in `atlas-data`. For a hosted deployment, build the root `Dockerfile`, supply the service credentials through the host's secret settings, and mount persistent storage at `/data`. Serve port 8000 through your HTTPS ingress. Keep one application instance and one Uvicorn worker per data volume because the indexing worker and request limits run in-process. Place a shared deployment behind your host's access controls.
-
 ## Development
 
 To run Vite with live updates, run the backend on port 8000 and use `npm --prefix web/frontend run dev` in a second terminal. Vite proxies `/api` to FastAPI.

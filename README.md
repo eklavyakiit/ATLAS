@@ -59,7 +59,7 @@ npm --prefix web/frontend run build
 
 Open [ATLAS on localhost](http://127.0.0.1:8000). Paste a public GitHub repository URL and select **Analyze repository**, or choose **Try Mini Commerce**. After indexing, ask a question in **AI chat**, click citations to open the corresponding source lines, or select a symbol in **Dependency graph** to trace dependencies or change impact.
 
-Keep the PowerShell window open while using ATLAS. Press **Ctrl+C** to stop the server. Repeat the Uvicorn command to start it again. The first indexing run may download the embedding model. See the [web app guide](web/README.md) for Docker Compose, development mode, and tests.
+Keep the PowerShell window open while using ATLAS. Press **Ctrl+C** to stop the server. Repeat the Uvicorn command to start it again. The first indexing run may download the embedding model. See the [web app guide](web/README.md) for development mode and tests.
 
 ## Motivation
 
@@ -418,7 +418,7 @@ Additional test and demonstration scripts cover chunking, embeddings, indexing, 
 - The local clone is reused. Incremental synchronization and stale-index cleanup are not a complete repository lifecycle feature.
 - Source text and metadata are stored in configured remote databases; selected source excerpts are sent to the LLM provider. Only index code you are authorized to share with those services.
 - Source code is treated as evidence rather than instructions, but prompt injection and incorrect model reasoning remain possible.
-- The web app binds to localhost by default. Put shared deployments behind access controls.
+- The web app binds to localhost by default.
 
 ## Roadmap
 
@@ -428,7 +428,6 @@ Additional test and demonstration scripts cover chunking, embeddings, indexing, 
 | V2 | Directional traversal, impact analysis, citation recovery and evaluation | Complete |
 | V3 | FastAPI, repository lifecycle and asynchronous indexing | Implemented |
 | V4 | React AI chat, source explorer and interactive dependency visualization | Implemented |
-| V5 | Containerization and hosted deployment | Docker configuration included |
 
 ## Author
 
