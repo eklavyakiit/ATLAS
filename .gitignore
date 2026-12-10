@@ -14,3 +14,7 @@ dist/
 # Locally cloned repositories and generated data
 workspace/
 data/
+
+# Web app
+.atlas-web/
+node_modules/

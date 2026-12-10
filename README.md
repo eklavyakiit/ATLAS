@@ -8,15 +8,17 @@
 ![Neo4j](https://img.shields.io/badge/Neo4j-Knowledge%20Graph-018bff?logo=neo4j&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20Search-dc244c)
 ![Groq](https://img.shields.io/badge/Groq-LLM%20Inference-f55036)
-![Status](https://img.shields.io/badge/Status-V2%20CLI-238636)
+![Status](https://img.shields.io/badge/Status-Web%20app-238636)
 
 ATLAS builds a structural and semantic representation of a Git repository, enabling developers to investigate how code works, which symbols depend on one another, and what may be affected by a change.
 
 Instead of treating source code as an unstructured text corpus, ATLAS combines a **repository-scoped Neo4j knowledge graph** with a **Qdrant semantic index**. A language model receives selected code and dependency evidence, then produces an answer with source locations.
 
-> Current release: the V1/V2 intelligence engine and interactive Python CLI. The web API, browser UI and deployment are future milestones.
+> Paste a public GitHub repository URL to index its Python code, chat with ATLAS using source-grounded answers, and explore dependencies in the browser.
 
 ## Contents
+
+- [Run the web app locally](#run-the-web-app-locally)
 
 - [Motivation](#motivation)
 - [Capabilities](#capabilities)
@@ -26,13 +28,38 @@ Instead of treating source code as an unstructured text corpus, ATLAS combines a
 - [Hybrid retrieval and dependency traversal](#hybrid-retrieval-and-dependency-traversal)
 - [Grounded generation](#grounded-generation)
 - [Technology stack](#technology-stack)
-- [Quick start](#quick-start)
+- [CLI quick start](#cli-quick-start)
 - [Usage](#usage)
 - [Evaluation](#evaluation)
 - [Repository organization](#repository-organization)
 - [Testing](#testing)
 - [Limitations and safety](#limitations-and-safety)
 - [Roadmap](#roadmap)
+
+## Run the web app locally
+
+On Windows, install **Python 3.13.9 or newer**, **uv**, **Git**, and **Node.js 22 or newer** with npm. Have Neo4j and Qdrant endpoints and a Groq API key ready. From PowerShell:
+
+```powershell
+git clone https://github.com/eklavyakiit/ATLAS.git
+cd ATLAS
+Copy-Item .env.example .env
+notepad .env
+```
+
+Fill in the Neo4j and Qdrant connection settings and `GROQ_API_KEY` in `.env`. If you already have a checkout, run the commands from its root and keep your existing `.env`.
+
+```powershell
+uv sync --frozen
+uv pip install --python .venv/Scripts/python.exe -r web/requirements.txt
+npm --prefix web/frontend ci
+npm --prefix web/frontend run build
+.\.venv\Scripts\python.exe -m uvicorn web.api:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Open [ATLAS on localhost](http://127.0.0.1:8000). Paste a public GitHub repository URL and select **Analyze repository**, or choose **Try Mini Commerce**. After indexing, ask a question in **AI chat**, click citations to open the corresponding source lines, or select a symbol in **Dependency graph** to trace dependencies or change impact.
+
+Keep the PowerShell window open while using ATLAS. Press **Ctrl+C** to stop the server. Repeat the Uvicorn command to start it again. The first indexing run may download the embedding model. See the [web app guide](web/README.md) for Docker Compose, development mode, and tests.
 
 ## Motivation
 
@@ -239,7 +266,7 @@ Citation validation verifies source identity and format; it does **not** prove t
 | pytest | Automated tests |
 | Git | Repository ingestion |
 
-## Quick start
+## CLI quick start
 
 ### Prerequisites
 
@@ -391,7 +418,7 @@ Additional test and demonstration scripts cover chunking, embeddings, indexing, 
 - The local clone is reused. Incremental synchronization and stale-index cleanup are not a complete repository lifecycle feature.
 - Source text and metadata are stored in configured remote databases; selected source excerpts are sent to the LLM provider. Only index code you are authorized to share with those services.
 - Source code is treated as evidence rather than instructions, but prompt injection and incorrect model reasoning remain possible.
-- Current release is a developer CLI, not a hardened multi-user service. Do not expose it directly to untrusted public repository submissions.
+- The web app binds to localhost by default. Put shared deployments behind access controls.
 
 ## Roadmap
 
@@ -399,9 +426,9 @@ Additional test and demonstration scripts cover chunking, embeddings, indexing, 
 |---|---|---|
 | V1 | Ingestion, parsing, resolution, graph, vectors, retrieval and generation | Complete |
 | V2 | Directional traversal, impact analysis, citation recovery and evaluation | Complete |
-| V3 | Backend API, repository lifecycle and asynchronous indexing | Planned |
-| V4 | Web interface, source explorer and interactive dependency visualization | Planned |
-| V5 | Containerization, deployment and product demonstration | Planned |
+| V3 | FastAPI, repository lifecycle and asynchronous indexing | Implemented |
+| V4 | React AI chat, source explorer and interactive dependency visualization | Implemented |
+| V5 | Containerization and hosted deployment | Docker configuration included |
 
 ## Author
 

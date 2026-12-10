@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+.venv
+.verify
+.atlas-web
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/dist
+workspace
+data
